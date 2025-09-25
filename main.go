@@ -78,13 +78,21 @@ func main() {
 			badges.GET("/:id", handlers.GetBadgeDetailHandler)
 		}
 
-	balance := api.Group("/balance")
-	{
+
+        	balance := api.Group("/balance")
+         	{
 		balance.GET("/refill/info", handlers.GetRefillBalanceInfoHandler)
 		balance.GET("/refill/address", middleware.AuthMiddleware(), handlers.GetRefillDepositAddressHandler)
 		balance.POST("/transfer", middleware.AuthMiddleware(), handlers.TransferBalanceHandler)
-	}
-	}
+        	}
+               
+               router.POST("/api/rag/index-chunk", handlers.IndexChunkHandler)
+               router.GET("/api/rag/ask", handlers.AskHandler)
+               router.GET("/api/rag/answer", handlers.AnswerHandler)
+               router.POST("/api/rag/index-long", handlers.IndexLongHandler)
+               router.POST("/api/rag/index-thread/:id", handlers.IndexThreadByIDHandler)
+               router.GET("/api/rag/debug-chunks/:thread_id", handlers.DebugChunksHandler)
+       	}
 
 	log.Println("Server backend berjalan di http://localhost:8080")
 	router.Run(":8080")
