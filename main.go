@@ -73,6 +73,21 @@ func main() {
                         threads.PUT("/:id", middleware.AuthMiddleware(), handlers.UpdateThreadHandler)
       		}
 
+		// Marketplace endpoints (sprint skeleton)
+		orders := api.Group("/orders")
+		{
+			orders.GET(":id", middleware.AuthMiddleware(), handlers.GetOrderHandler)
+			orders.PUT(":id", middleware.AuthMiddleware(), handlers.UpdateOrderHandler)
+		}
+
+		disputes := api.Group("/disputes")
+		{
+			disputes.GET(":id", middleware.AuthMiddleware(), handlers.GetDisputeHandler)
+			disputes.POST(":id", middleware.AuthMiddleware(), handlers.PostDisputeActionHandler)
+		}
+
+		api.GET("/chainlink/rate", handlers.GetChainlinkRateHandler)
+
 		badges := api.Group("/badges")
 		{
 			badges.GET("/:id", handlers.GetBadgeDetailHandler)

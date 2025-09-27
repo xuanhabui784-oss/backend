@@ -59,6 +59,11 @@ func migrateAndSeed() {
 		&models.Thread{},
 		&models.Transfer{},
 		&DepositAddress{},
+		// marketplace tables
+		&models.Order{},
+		&models.Dispute{},
+		&models.Promotion{},
+		&models.VolumeLedger{},
 	); err != nil {
 		panic("AutoMigrate gagal: " + err.Error())
 	}
